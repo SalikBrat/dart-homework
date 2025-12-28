@@ -1,21 +1,30 @@
-import 'book.dart';
-import 'library.dart';
+import 'person.dart';
+import 'student.dart';
+import 'teacher.dart';
+import 'subject.dart';
+
 void main() {
+  Teacher jimBeam = Teacher('Jeam Beam', 56, true, 20);
+  jimBeam.introduce();
+  jimBeam.calculateSalary();
 
-  Book book1 = Book('Notes from Underground', 'Fyodor Dostoyevsky');
+  Student kReeves = Student('Keanu Reeves', 18, {
+    Subject.english: 95.6,
+    Subject.history: 88.9,
+    Subject.math: 93.6,
+    Subject.physics: 88.1,
+  });
+  kReeves.introduce();
+  kReeves.showMarks();
+  kReeves.calculateAverage();
 
-  Book book2 = Book.withRating('Myth of Sisyphus', 'Albert Camus', 8.7);
-
-  Book book3 = Book('Demian', 'Herman Hesse');
-  book3.rating = 9.2;
-
-  Library cityLib = Library('City Library');
-
-  cityLib.addBook(book1);
-  cityLib.addBook(book2);
-  cityLib.addBook(book3);
-
-  cityLib.showBooks();
-
-  print('Total books in library: ${cityLib.booksCount}');
+  Student jBernthal = Student('Jon Bernthal', 19, {
+    Subject.english: 95.2,
+    Subject.history: 78.4,
+    Subject.math: 83.6,
+    Subject.physics: 99.7,
+  });
+  jBernthal.introduce();
+  jBernthal.showMarks();
+  jBernthal.calculateAverage();
 }
